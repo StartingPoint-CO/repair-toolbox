@@ -1,0 +1,253 @@
+[
+  {
+    "name": "CPU-Z",
+    "category": "規格/監控",
+    "method": "winget",
+    "wingetId": "CPUID.CPU-Z",
+    "officialUrl": "https://www.cpuid.com/softwares/cpu-z.html",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "GPU-Z",
+    "category": "規格/監控",
+    "method": "winget",
+    "wingetId": "TechPowerUp.GPU-Z",
+    "officialUrl": "https://www.techpowerup.com/gpuz/",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "HWiNFO",
+    "category": "規格/監控",
+    "method": "winget",
+    "wingetId": "REALiX.HWiNFO",
+    "officialUrl": "https://www.hwinfo.com/download/",
+    "licenseNote": "免費版僅限個人/非商業使用；維修商用需 HWiNFO Pro（免費版商用僅 14 天評估）",
+    "avNote": "無已知普遍誤判；含底層硬體驅動，少數防毒可能警示"
+  },
+  {
+    "name": "Core Temp",
+    "category": "規格/監控",
+    "method": "winget",
+    "wingetId": "ALCPU.CoreTemp",
+    "officialUrl": "https://www.alcpu.com/CoreTemp/",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "CrystalDiskInfo",
+    "category": "磁碟",
+    "method": "winget",
+    "wingetId": "CrystalDewWorld.CrystalDiskInfo",
+    "officialUrl": "https://crystalmark.info/en/software/crystaldiskinfo/",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "CrystalDiskMark",
+    "category": "磁碟",
+    "method": "winget",
+    "wingetId": "CrystalDewWorld.CrystalDiskMark",
+    "officialUrl": "https://crystalmark.info/en/software/crystaldiskmark/",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "WizTree",
+    "category": "磁碟",
+    "method": "winget",
+    "wingetId": "AntibodySoftware.WizTree",
+    "officialUrl": "https://www.diskanalyzer.com/",
+    "licenseNote": "免費版僅限個人使用；商用環境需購買 supporter code（依據點/員工數計價）",
+    "avNote": "無"
+  },
+  {
+    "name": "7-Zip",
+    "category": "系統日常",
+    "method": "winget",
+    "wingetId": "7zip.7zip",
+    "officialUrl": "https://www.7-zip.org/",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "Everything",
+    "category": "系統日常",
+    "method": "winget",
+    "wingetId": "voidtools.Everything",
+    "officialUrl": "https://www.voidtools.com/",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "Notepad++",
+    "category": "系統日常",
+    "method": "winget",
+    "wingetId": "Notepad++.Notepad++",
+    "officialUrl": "https://notepad-plus-plus.org/",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "Rufus",
+    "category": "系統日常",
+    "method": "winget",
+    "wingetId": "Rufus.Rufus",
+    "officialUrl": "https://rufus.ie/",
+    "licenseNote": "免費",
+    "avNote": "無已知普遍誤判；因會寫入 USB 開機區，少數防毒可能以行為偵測警示"
+  },
+  {
+    "name": "Ventoy",
+    "category": "系統日常",
+    "method": "winget",
+    "wingetId": "Ventoy.Ventoy",
+    "officialUrl": "https://www.ventoy.net/",
+    "licenseNote": "免費",
+    "avNote": "2024 年曾有未附原始碼之二進位 blob 爭議；只用官網版並驗 SHA256，少數防毒可能警示"
+  },
+  {
+    "name": "Chrome",
+    "category": "系統日常",
+    "method": "winget",
+    "wingetId": "Google.Chrome",
+    "officialUrl": "https://www.google.com/chrome/",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "LINE",
+    "category": "系統日常",
+    "method": "winget",
+    "wingetId": "XPFCC4CD725961",
+    "officialUrl": "https://line.me/",
+    "licenseNote": "免費",
+    "avNote": "無",
+    "notes": "此 ID 為 Microsoft Store（msstore）來源的產品 ID，非 winget-pkgs 社群 repo 套件；winget 安裝需指定 --source msstore。社群 repo 查無 LINE.LINE 等套件。備援：line.me 官網有 Windows 安裝版可走 installer 方式，上線前需在 Windows 實機以 winget search LINE 再確認一次。",
+    "source": "msstore"
+  },
+  {
+    "name": "PotPlayer",
+    "category": "系統日常",
+    "method": "winget",
+    "wingetId": "Daum.PotPlayer",
+    "officialUrl": "https://potplayer.tv/",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "Adobe Reader (64-bit)",
+    "category": "系統日常",
+    "method": "winget",
+    "wingetId": "Adobe.Acrobat.Reader.64-bit",
+    "officialUrl": "https://get.adobe.com/reader/",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "OCCT",
+    "category": "測試/燒機",
+    "method": "winget",
+    "wingetId": "OCBase.OCCT.Personal",
+    "officialUrl": "https://www.ocbase.com/download",
+    "licenseNote": "Personal 版免費僅限個人使用，禁止商用/營業環境；商用需 Pro/Enterprise 授權",
+    "avNote": "無"
+  },
+  {
+    "name": "Prime95",
+    "category": "測試/燒機",
+    "method": "winget",
+    "wingetId": "mersenne.prime95",
+    "officialUrl": "https://www.mersenne.org/download/",
+    "licenseNote": "免費",
+    "avNote": "無"
+  },
+  {
+    "name": "FurMark",
+    "category": "測試/燒機",
+    "method": "winget",
+    "wingetId": "Geeks3D.FurMark.2",
+    "officialUrl": "https://geeks3d.com/furmark/downloads/",
+    "licenseNote": "免費",
+    "avNote": "無已知普遍誤判；屬 GPU 滿載燒機工具，使用時注意散熱",
+    "notes": "採用現行 FurMark 2；另有 FurMark 1 的套件 Geeks3D.FurMark.1 並存，工具箱擇一即可，建議用 2。"
+  },
+  {
+    "name": "MemTest86+",
+    "category": "測試/燒機",
+    "method": "boot-image",
+    "wingetId": null,
+    "officialUrl": "https://www.memtest.org/",
+    "licenseNote": "免費",
+    "avNote": "無；注意 v9.x 尚未取得微軟 Secure Boot 簽署，部分主機開機時需調整 Secure Boot 設定",
+    "notes": "無 winget 套件（開機型工具本就不走 winget）。官網提供 Windows USB Installer 與 ISO 映像，工具箱以 boot-image 處理：下載映像寫入隨身碟。",
+    "downloadUrl": null,
+    "sha256": null
+  },
+  {
+    "name": "MemTest64",
+    "category": "測試/燒機",
+    "method": "portable",
+    "wingetId": null,
+    "officialUrl": "https://www.techpowerup.com/memtest64/",
+    "licenseNote": "免費",
+    "avNote": "無",
+    "notes": "winget 查無套件；TechPowerUp 官方版為免安裝單檔 exe（免安裝、不寫登錄、不需管理員權限），適合自有上傳或腳本直連官方下載區。",
+    "downloadUrl": null,
+    "sha256": null
+  },
+  {
+    "name": "DDU (Display Driver Uninstaller)",
+    "category": "驅動/移除",
+    "method": "winget",
+    "wingetId": "Wagnardsoft.DisplayDriverUninstaller",
+    "officialUrl": "https://www.wagnardsoft.com/display-driver-uninstaller-ddu",
+    "licenseNote": "免費",
+    "avNote": "會深刪驅動、檔案與登錄機碼，行為敏感，少數防毒可能警示；建議在安全模式下使用"
+  },
+  {
+    "name": "Geek Uninstaller",
+    "category": "驅動/移除",
+    "method": "winget",
+    "wingetId": "GeekUninstaller.GeekUninstaller",
+    "officialUrl": "https://geekuninstaller.com/",
+    "licenseNote": "免費（另有付費 Pro 版，免費版功能已足供移除用途）",
+    "avNote": "無"
+  },
+  {
+    "name": "Advanced IP Scanner",
+    "category": "網路",
+    "method": "winget",
+    "wingetId": "Famatech.AdvancedIPScanner",
+    "officialUrl": "https://www.advanced-ip-scanner.com/",
+    "licenseNote": "免費",
+    "avNote": "網路掃描工具易被部分防毒歸類為風險工具/PUA；另現行版 2.5.4594.1 經 NVD 列有 CVE-2024-30376，部署前留意版本"
+  },
+  {
+    "name": "Microsoft 365 Apps",
+    "category": "Office",
+    "method": "odt",
+    "wingetId": null,
+    "officialUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=49117",
+    "licenseNote": "需客人自己的 Microsoft 365 訂閱授權；工具箱只負責安裝、不負責啟用，裝完由客人自行登入帳號啟用",
+    "avNote": "無",
+    "notes": "ODT 部署：Product ID 企業版=O365ProPlusRetail、中小企業版=O365BusinessRetail。configuration.xml 範例（繁中 64-bit）：<Configuration><Add OfficeClientEdition=\"64\" Channel=\"Current\"><Product ID=\"O365ProPlusRetail\"><Language ID=\"zh-tw\" /></Product></Add></Configuration>，執行 setup.exe /configure configuration.xml。不寫 PIDKEY、不放任何啟用工具。",
+    "odtProductId": "O365ProPlusRetail",
+    "odtChannel": "Current",
+    "odtDownloadUrl": null
+  },
+  {
+    "name": "Office 2024",
+    "category": "Office",
+    "method": "odt",
+    "wingetId": null,
+    "officialUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=49117",
+    "licenseNote": "需客人自己的 Office 2024 授權（零售金鑰或 LTSC MAK/KMS）；工具箱只負責安裝、不負責啟用",
+    "avNote": "無",
+    "notes": "ODT 部署，Product ID 依客人授權版本擇一，不可混用：LTSC 大量授權=ProPlus2024Volume（Channel 必須 PerpetualVL2024）；零售專業版=ProPlus2024Retail、家用及中小企業版=HomeBusiness2024Retail、家用版=Home2024Retail（零售版 Channel 用 Current）。configuration.xml 範例（LTSC、繁中 64-bit）：<Configuration><Add OfficeClientEdition=\"64\" Channel=\"PerpetualVL2024\"><Product ID=\"ProPlus2024Volume\"><Language ID=\"zh-tw\" /></Product></Add><RemoveMSI /></Configuration>。PIDKEY 只填客人自己的 MAK，不預置任何金鑰。",
+    "odtProductId": "ProPlus2024Retail",
+    "odtChannel": "Current",
+    "odtDownloadUrl": null
+  }
+]
