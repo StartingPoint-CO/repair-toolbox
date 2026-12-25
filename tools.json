@@ -181,21 +181,21 @@
     "officialUrl": "https://www.memtest.org/",
     "licenseNote": "免費",
     "avNote": "無；注意 v9.x 尚未取得微軟 Secure Boot 簽署，部分主機開機時需調整 Secure Boot 設定",
-    "notes": "無 winget 套件（開機型工具本就不走 winget）。官網提供 Windows USB Installer 與 ISO 映像，工具箱以 boot-image 處理：下載映像寫入隨身碟。",
-    "downloadUrl": null,
-    "sha256": null
+    "notes": "無 winget 套件（開機型工具本就不走 winget）。官網提供 Windows USB Installer 與 ISO 映像，工具箱以 boot-image 處理：下載映像寫入隨身碟。 目前版號 9.20，下載的是 ISO 的 zip 包，下載後解壓出 .iso 再用 Rufus/Ventoy 寫入隨身碟。",
+    "downloadUrl": "https://github.com/StartingPoint-CO/repair-toolbox/releases/download/v1-tools/mt86plus_9.20_x86_64.iso.zip",
+    "sha256": "a2565c81c1303fe46d30558ee406c45cf921f92a127cca3ed1ea54d2da89bfeb"
   },
   {
     "name": "MemTest64",
     "category": "測試/燒機",
     "method": "portable",
     "wingetId": null,
-    "officialUrl": "https://www.techpowerup.com/memtest64/",
+    "officialUrl": "https://www.techpowerup.com/download/techpowerup-memtest64/",
     "licenseNote": "免費",
     "avNote": "無",
     "notes": "winget 查無套件；TechPowerUp 官方版為免安裝單檔 exe（免安裝、不寫登錄、不需管理員權限），適合自有上傳或腳本直連官方下載區。",
-    "downloadUrl": null,
-    "sha256": null
+    "downloadUrl": "https://github.com/StartingPoint-CO/repair-toolbox/releases/download/v1-tools/MemTest64.exe",
+    "sha256": "e0e3e405f90a44fedef0ccc0b428c65e753d39df7963c3c23fe3ae77d36971f9"
   },
   {
     "name": "DDU (Display Driver Uninstaller)",
