@@ -1,4 +1,4 @@
-# 維修工具箱 v1（Repair Toolbox）
+# 起點維修工具箱 v2（StartingPoint Repair Toolbox）
 
 在客人電腦上用一行 PowerShell 指令叫出工具選單，勾選後自動下載 / 安裝常用維修工具。
 工具清單集中在 `tools.json`，日後新增工具只改清單、不用改腳本。
@@ -10,7 +10,7 @@
 在客人電腦以系統管理員身分開 PowerShell，貼上：
 
 ```powershell
-irm https://raw.githubusercontent.com/StartingPoint-CO/repair-toolbox/main/toolbox.ps1 | iex
+irm https://startingpoint-co.github.io/toolbox.ps1 | iex
 ```
 
 - 網址中的 `StartingPoint-CO` 是 GitHub 帳號、repo 名稱 `repair-toolbox`；換帳號或改 repo 名時，toolbox.ps1 開頭的 $ManifestUrl、$ToolboxUrl 與本行指令要一起改。

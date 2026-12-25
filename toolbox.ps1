@@ -1,8 +1,8 @@
 ﻿#requires -Version 5.1
 # ============================================================
-#  維修工具箱 v1（Repair Toolbox）
+#  起點維修工具箱 v2（StartingPoint Repair Toolbox）
 #  用途：在客人電腦上一行指令叫出選單，勾選後自動下載 / 安裝維修工具。
-#  用法：irm https://raw.githubusercontent.com/StartingPoint-CO/repair-toolbox/main/toolbox.ps1 | iex
+#  用法（短網址）：irm https://startingpoint-co.github.io/toolbox.ps1 | iex
 #  注意：本檔案必須以 UTF-8 with BOM 儲存，繁中訊息才不會在 PS 5.1 亂碼。
 # ============================================================
 
@@ -43,7 +43,7 @@ function Restart-AsAdmin {
 }
 
 if (-not (Test-IsAdmin)) {
-    Write-Host "維修工具箱需要管理員權限，已嘗試以管理員身分重新開啟，請在跳出的視窗按「是」。" -ForegroundColor Yellow
+    Write-Host "起點維修工具箱需要管理員權限，已嘗試以管理員身分重新開啟，請在跳出的視窗按「是」。" -ForegroundColor Yellow
     Restart-AsAdmin
     return
 }
@@ -93,11 +93,11 @@ try {
 } catch {
     [System.Windows.Forms.MessageBox]::Show(
         "下載工具清單失敗，請確認網路連線。`r`n`r`n網址：$ManifestUrl`r`n錯誤：$($_.Exception.Message)",
-        "維修工具箱", "OK", "Error") | Out-Null
+        "起點維修工具箱", "OK", "Error") | Out-Null
     return
 }
 if (-not $Tools -or $Tools.Count -eq 0) {
-    [System.Windows.Forms.MessageBox]::Show("工具清單是空的，請檢查 tools.json。", "維修工具箱", "OK", "Error") | Out-Null
+    [System.Windows.Forms.MessageBox]::Show("工具清單是空的，請檢查 tools.json。", "起點維修工具箱", "OK", "Error") | Out-Null
     return
 }
 
@@ -313,103 +313,262 @@ function Install-BootImage {
 }
 
 # ============================================================
-#  GUI 區（WinForms：ListView 分組＋勾選，分類標題列不可勾）
+#  GUI 區（起點維修工具箱 v2：深色主題＋金色標題，分類大標題分區）
 # ============================================================
+$CBack    = [System.Drawing.Color]::FromArgb(11, 13, 16)      # 深炭黑（與其他起點工具一致）
+$CPanel   = [System.Drawing.Color]::FromArgb(23, 27, 33)      # 分類標題列底色
+$CGold    = [System.Drawing.Color]::FromArgb(245, 179, 1)     # 琥珀金
+$CWhite   = [System.Drawing.Color]::FromArgb(240, 242, 245)
+$CGray    = [System.Drawing.Color]::FromArgb(154, 163, 173)
+$CInput   = [System.Drawing.Color]::FromArgb(18, 21, 26)
+$FontUI   = "Microsoft JhengHei UI"
+
 $form = New-Object System.Windows.Forms.Form
-$form.Text = "維修工具箱"
-$form.Size = New-Object System.Drawing.Size(880, 660)
+$form.Text = "起點維修工具箱"
+$form.Size = New-Object System.Drawing.Size(920, 780)
+$form.MinimumSize = New-Object System.Drawing.Size(760, 620)
 $form.StartPosition = "CenterScreen"
+$form.BackColor = $CBack
+$form.ForeColor = $CWhite
+$form.Font = New-Object System.Drawing.Font($FontUI, 10)
 
-$lblTop = New-Object System.Windows.Forms.Label
-$lblTop.Text = "勾選要安裝的工具，按「開始安裝」逐項處理（單項失敗不會中斷全部）。名稱後有 * 的項目，下方有備註請先看。"
-$lblTop.Location = New-Object System.Drawing.Point(12, 10)
-$lblTop.Size = New-Object System.Drawing.Size(840, 22)
-$form.Controls.Add($lblTop)
+# ===== 頂部標題區 =====
+$lblTitle = New-Object System.Windows.Forms.Label
+$lblTitle.Text = "起點維修工具箱"
+$lblTitle.Font = New-Object System.Drawing.Font($FontUI, 21, [System.Drawing.FontStyle]::Bold)
+$lblTitle.ForeColor = $CGold
+$lblTitle.Location = New-Object System.Drawing.Point(18, 10)
+$lblTitle.Size = New-Object System.Drawing.Size(500, 40)
+$form.Controls.Add($lblTitle)
 
-$listView = New-Object System.Windows.Forms.ListView
-$listView.Location = New-Object System.Drawing.Point(12, 38)
-$listView.Size = New-Object System.Drawing.Size(840, 300)
-$listView.Anchor = "Top,Left,Right"
-$listView.View = "Details"
-$listView.CheckBoxes = $true
-$listView.FullRowSelect = $true
-[void]$listView.Columns.Add("工具", 560)
-[void]$listView.Columns.Add("方式", 160)
-$form.Controls.Add($listView)
+$lblSub = New-Object System.Windows.Forms.Label
+$lblSub.Text = "勾選要安裝的工具，按「開始安裝」逐項處理（單項失敗不會中斷全部）。共 $($Tools.Count) 項工具。"
+$lblSub.Font = New-Object System.Drawing.Font($FontUI, 9.5)
+$lblSub.ForeColor = $CGray
+$lblSub.Location = New-Object System.Drawing.Point(20, 54)
+$lblSub.Size = New-Object System.Drawing.Size(700, 20)
+$form.Controls.Add($lblSub)
+
+$lblSearch = New-Object System.Windows.Forms.Label
+$lblSearch.Text = "搜尋："
+$lblSearch.ForeColor = $CGray
+$lblSearch.Font = New-Object System.Drawing.Font($FontUI, 10)
+$lblSearch.Location = New-Object System.Drawing.Point(20, 84)
+$lblSearch.Size = New-Object System.Drawing.Size(46, 24)
+$form.Controls.Add($lblSearch)
+
+$txtSearch = New-Object System.Windows.Forms.TextBox
+$txtSearch.Location = New-Object System.Drawing.Point(68, 82)
+$txtSearch.Size = New-Object System.Drawing.Size(300, 26)
+$txtSearch.BackColor = $CInput
+$txtSearch.ForeColor = $CWhite
+$txtSearch.BorderStyle = "FixedSingle"
+$form.Controls.Add($txtSearch)
+
+# ===== 捲動工具區 =====
+$scroll = New-Object System.Windows.Forms.Panel
+$scroll.Location = New-Object System.Drawing.Point(12, 116)
+$scroll.Size = New-Object System.Drawing.Size(880, 380)
+$scroll.Anchor = "Top,Bottom,Left,Right"
+$scroll.AutoScroll = $true
+$scroll.BackColor = $CBack
+$form.Controls.Add($scroll)
 
 # 依 category 分組，維持清單原始順序
-$groupMap = @{}
+$catOrder = @()
+$catTools = @{}
 foreach ($tool in $Tools) {
     $cat = Get-Prop $tool 'category'
-    if (-not $groupMap.ContainsKey($cat)) {
-        $g = New-Object System.Windows.Forms.ListViewGroup($cat, "Left")
-        [void]$listView.Groups.Add($g)
-        $groupMap[$cat] = $g
-    }
-    $name = $tool.name
-    if (Test-HasNote $tool) { $name = "$name *" }
-    $item = New-Object System.Windows.Forms.ListViewItem($name)
-    $method = Get-Prop $tool 'method'
-    $label = $MethodLabel[$method]
-    if (-not $label) { $label = $method }
-    [void]$item.SubItems.Add($label)
-    $item.Group = $groupMap[$cat]
-    $item.Tag = $tool
-    [void]$listView.Items.Add($item)
+    if (-not $catTools.ContainsKey($cat)) { $catTools[$cat] = @(); $catOrder += $cat }
+    $catTools[$cat] += $tool
 }
 
-$lblNote = New-Object System.Windows.Forms.Label
-$lblNote.Text = "備註（點選項目顯示）："
-$lblNote.Location = New-Object System.Drawing.Point(12, 346)
-$lblNote.Size = New-Object System.Drawing.Size(300, 20)
-$form.Controls.Add($lblNote)
+$script:Sections = @()   # 每個分類：@{ Panel; Rows = @(@{ Panel; Check; Tool }) }
 
-$noteBox = New-Object System.Windows.Forms.TextBox
-$noteBox.Location = New-Object System.Drawing.Point(12, 368)
-$noteBox.Size = New-Object System.Drawing.Size(840, 56)
-$noteBox.Anchor = "Top,Left,Right"
-$noteBox.Multiline = $true
-$noteBox.ReadOnly = $true
-$noteBox.ScrollBars = "Vertical"
-$form.Controls.Add($noteBox)
+function Get-NoteText {
+    param($Tool)
+    $parts = @()
+    $lic = Get-Prop $Tool 'licenseNote'
+    if ($lic -and $lic -ne '免費') { $parts += "授權：$lic" }
+    $av = Get-Prop $Tool 'avNote'
+    if ($av -and $av -ne '無') { $parts += "注意：$av" }
+    $nt = Get-Prop $Tool 'notes'
+    if ($nt) { $parts += $nt }
+    return ($parts -join "　｜　")
+}
 
-$listView.Add_SelectedIndexChanged({
-    if ($listView.SelectedItems.Count -gt 0) {
-        $t = $listView.SelectedItems[0].Tag
-        $lines = @()
-        $lic = Get-Prop $t 'licenseNote'; if ($lic) { $lines += "授權：$lic" }
-        $av  = Get-Prop $t 'avNote';     if ($av -and $av -ne '無') { $lines += "防毒/注意：$av" }
-        $nt  = Get-Prop $t 'notes';      if ($nt) { $lines += "備註：$nt" }
-        $noteBox.Text = ($lines -join "`r`n")
+foreach ($cat in $catOrder) {
+    $sec = New-Object System.Windows.Forms.Panel
+    $sec.BackColor = $CBack
+    $sec.Dock = "Top"
+
+    $hdr = New-Object System.Windows.Forms.Panel
+    $hdr.Location = New-Object System.Drawing.Point(0, 6)
+    $hdr.Size = New-Object System.Drawing.Size(860, 42)
+    $hdr.BackColor = $CPanel
+    $sec.Controls.Add($hdr)
+
+    $lblCat = New-Object System.Windows.Forms.Label
+    $lblCat.Text = $cat
+    $lblCat.Font = New-Object System.Drawing.Font($FontUI, 14, [System.Drawing.FontStyle]::Bold)
+    $lblCat.ForeColor = $CGold
+    $lblCat.Location = New-Object System.Drawing.Point(14, 7)
+    $lblCat.Size = New-Object System.Drawing.Size(420, 30)
+    $hdr.Controls.Add($lblCat)
+
+    $lblCnt = New-Object System.Windows.Forms.Label
+    $lblCnt.Text = "$($catTools[$cat].Count) 項"
+    $lblCnt.Font = New-Object System.Drawing.Font($FontUI, 9.5)
+    $lblCnt.ForeColor = $CGray
+    $lblCnt.Location = New-Object System.Drawing.Point(440, 12)
+    $lblCnt.Size = New-Object System.Drawing.Size(80, 22)
+    $hdr.Controls.Add($lblCnt)
+
+    $btnCat = New-Object System.Windows.Forms.Button
+    $btnCat.Text = "全選本類"
+    $btnCat.Font = New-Object System.Drawing.Font($FontUI, 9)
+    $btnCat.FlatStyle = "Flat"
+    $btnCat.FlatAppearance.BorderColor = $CGold
+    $btnCat.ForeColor = $CGold
+    $btnCat.BackColor = $CPanel
+    $btnCat.Size = New-Object System.Drawing.Size(96, 28)
+    $btnCat.Location = New-Object System.Drawing.Point(748, 7)
+    $btnCat.Anchor = "Top,Right"
+    $hdr.Controls.Add($btnCat)
+
+    $rows = @()
+    foreach ($tool in $catTools[$cat]) {
+        $row = New-Object System.Windows.Forms.Panel
+        $row.BackColor = $CBack
+
+        $chk = New-Object System.Windows.Forms.CheckBox
+        $chk.Text = $tool.name
+        $chk.Font = New-Object System.Drawing.Font($FontUI, 11.5)
+        $chk.ForeColor = $CWhite
+        $chk.Location = New-Object System.Drawing.Point(18, 5)
+        $chk.Size = New-Object System.Drawing.Size(560, 26)
+        $chk.Tag = $tool
+        $row.Controls.Add($chk)
+
+        $method = Get-Prop $tool 'method'
+        $mlabel = $MethodLabel[$method]
+        if (-not $mlabel) { $mlabel = $method }
+        $lblM = New-Object System.Windows.Forms.Label
+        $lblM.Text = $mlabel
+        $lblM.Font = New-Object System.Drawing.Font($FontUI, 9)
+        $lblM.ForeColor = $CGray
+        $lblM.TextAlign = "MiddleRight"
+        $lblM.Size = New-Object System.Drawing.Size(120, 22)
+        $lblM.Location = New-Object System.Drawing.Point(724, 7)
+        $lblM.Anchor = "Top,Right"
+        $row.Controls.Add($lblM)
+
+        $note = Get-NoteText $tool
+        $rowH = 36
+        if ($note) {
+            $lines = [Math]::Ceiling($note.Length / 78.0)
+            if ($lines -lt 1) { $lines = 1 }
+            $lblN = New-Object System.Windows.Forms.Label
+            $lblN.Text = $note
+            $lblN.Font = New-Object System.Drawing.Font($FontUI, 8.5)
+            $lblN.ForeColor = $CGray
+            $lblN.Location = New-Object System.Drawing.Point(40, 31)
+            $lblN.Size = New-Object System.Drawing.Size(680, (16 * $lines + 4))
+            $row.Controls.Add($lblN)
+            $rowH = 36 + 16 * $lines
+        }
+        $row.Height = $rowH
+        $sec.Controls.Add($row)
+        $rows += @{ Panel = $row; Check = $chk; Tool = $tool }
     }
+
+    $secObj = @{ Panel = $sec; Rows = $rows }
+    $script:Sections += $secObj
+
+    # 全選本類：本類全勾時改為全取消，否則全勾
+    $btnCat.Tag = $secObj
+    $btnCat.Add_Click({
+        $s = $this.Tag
+        $allChecked = $true
+        foreach ($r in $s.Rows) { if (-not $r.Check.Checked) { $allChecked = $false } }
+        foreach ($r in $s.Rows) { $r.Check.Checked = (-not $allChecked) }
+    })
+}
+
+# 分類區塊以 Dock=Top 堆疊：反向加入，畫面順序才會與清單一致
+for ($i = $script:Sections.Count - 1; $i -ge 0; $i--) {
+    [void]$scroll.Controls.Add($script:Sections[$i].Panel)
+}
+
+function Layout-Sections {
+    $w = $scroll.ClientSize.Width - 26
+    if ($w -lt 400) { $w = 400 }
+    foreach ($s in $script:Sections) {
+        $s.Panel.Width = $w
+        $y = 54
+        foreach ($r in $s.Rows) {
+            if ($r.Panel.Visible) {
+                $r.Panel.Location = New-Object System.Drawing.Point(0, $y)
+                $r.Panel.Width = $w
+                $y += $r.Panel.Height
+            }
+        }
+        $s.Panel.Height = $y + 8
+    }
+}
+Layout-Sections
+$scroll.Add_Resize({ Layout-Sections })
+
+$txtSearch.Add_TextChanged({
+    $q = $txtSearch.Text.Trim()
+    foreach ($s in $script:Sections) {
+        $anyVisible = $false
+        foreach ($r in $s.Rows) {
+            $vis = ($q -eq "" -or $r.Tool.name -like "*$q*")
+            $r.Panel.Visible = $vis
+            if ($vis) { $anyVisible = $true }
+        }
+        $s.Panel.Visible = $anyVisible
+    }
+    Layout-Sections
 })
 
-# 按鈕列
-$btnAll = New-Object System.Windows.Forms.Button
-$btnAll.Text = "全選"
-$btnAll.Location = New-Object System.Drawing.Point(12, 434)
-$btnAll.Size = New-Object System.Drawing.Size(90, 32)
-$form.Controls.Add($btnAll)
-$btnAll.Add_Click({ foreach ($i in $listView.Items) { $i.Checked = $true } })
+# ===== 按鈕列 =====
+$btnBar = New-Object System.Windows.Forms.Panel
+$btnBar.Location = New-Object System.Drawing.Point(12, 504)
+$btnBar.Size = New-Object System.Drawing.Size(880, 48)
+$btnBar.Anchor = "Bottom,Left,Right"
+$btnBar.BackColor = $CBack
+$form.Controls.Add($btnBar)
 
-$btnNone = New-Object System.Windows.Forms.Button
-$btnNone.Text = "全不選"
-$btnNone.Location = New-Object System.Drawing.Point(112, 434)
-$btnNone.Size = New-Object System.Drawing.Size(90, 32)
-$form.Controls.Add($btnNone)
-$btnNone.Add_Click({ foreach ($i in $listView.Items) { $i.Checked = $false } })
+function New-BarButton {
+    param([string]$Text, [int]$X, [int]$W, [bool]$Accent = $false)
+    $b = New-Object System.Windows.Forms.Button
+    $b.Text = $Text
+    $b.Location = New-Object System.Drawing.Point($X, 6)
+    $b.Size = New-Object System.Drawing.Size($W, 36)
+    $b.Font = New-Object System.Drawing.Font($FontUI, 10.5, [System.Drawing.FontStyle]::Bold)
+    $b.FlatStyle = "Flat"
+    if ($Accent) {
+        $b.BackColor = $CGold
+        $b.ForeColor = [System.Drawing.Color]::FromArgb(11, 13, 16)
+        $b.FlatAppearance.BorderColor = $CGold
+    } else {
+        $b.BackColor = $CPanel
+        $b.ForeColor = $CWhite
+        $b.FlatAppearance.BorderColor = $CGray
+    }
+    $btnBar.Controls.Add($b)
+    return $b
+}
 
-$btnInstall = New-Object System.Windows.Forms.Button
-$btnInstall.Text = "開始安裝"
-$btnInstall.Location = New-Object System.Drawing.Point(212, 434)
-$btnInstall.Size = New-Object System.Drawing.Size(130, 32)
-$form.Controls.Add($btnInstall)
+$btnAll     = New-BarButton "全選" 0 84
+$btnNone    = New-BarButton "全不選" 94 84
+$btnInstall = New-BarButton "開始安裝" 188 140 $true
+$btnFolder  = New-BarButton "開啟免安裝工具資料夾" 338 190
 
-$btnFolder = New-Object System.Windows.Forms.Button
-$btnFolder.Text = "開啟免安裝工具資料夾"
-$btnFolder.Location = New-Object System.Drawing.Point(352, 434)
-$btnFolder.Size = New-Object System.Drawing.Size(190, 32)
-$form.Controls.Add($btnFolder)
+$btnAll.Add_Click({ foreach ($s in $script:Sections) { foreach ($r in $s.Rows) { $r.Check.Checked = $true } } })
+$btnNone.Add_Click({ foreach ($s in $script:Sections) { foreach ($r in $s.Rows) { $r.Check.Checked = $false } } })
 $btnFolder.Add_Click({
     if (-not (Test-Path $PortableRoot)) { New-Item -ItemType Directory -Path $PortableRoot -Force | Out-Null }
     Start-Process explorer.exe $PortableRoot
@@ -417,26 +576,34 @@ $btnFolder.Add_Click({
 
 $lblStatus = New-Object System.Windows.Forms.Label
 $lblStatus.Text = "就緒"
-$lblStatus.Location = New-Object System.Drawing.Point(552, 440)
-$lblStatus.Size = New-Object System.Drawing.Size(300, 22)
-$form.Controls.Add($lblStatus)
+$lblStatus.ForeColor = $CGray
+$lblStatus.Font = New-Object System.Drawing.Font($FontUI, 10)
+$lblStatus.Location = New-Object System.Drawing.Point(548, 14)
+$lblStatus.Size = New-Object System.Drawing.Size(320, 24)
+$lblStatus.Anchor = "Top,Right"
+$btnBar.Controls.Add($lblStatus)
 
+# ===== Log 區 =====
 $logBox = New-Object System.Windows.Forms.TextBox
-$logBox.Location = New-Object System.Drawing.Point(12, 476)
-$logBox.Size = New-Object System.Drawing.Size(840, 134)
-$logBox.Anchor = "Top,Bottom,Left,Right"
+$logBox.Location = New-Object System.Drawing.Point(12, 560)
+$logBox.Size = New-Object System.Drawing.Size(880, 168)
+$logBox.Anchor = "Bottom,Left,Right"
 $logBox.Multiline = $true
 $logBox.ReadOnly = $true
 $logBox.ScrollBars = "Vertical"
+$logBox.BackColor = $CInput
+$logBox.ForeColor = [System.Drawing.Color]::FromArgb(207, 212, 218)
+$logBox.BorderStyle = "FixedSingle"
 $logBox.Font = New-Object System.Drawing.Font("Consolas", 9)
 $form.Controls.Add($logBox)
 $script:LogTextBox = $logBox
 
 # ===== 開始安裝 =====
 $btnInstall.Add_Click({
-    $checked = @($listView.Items | Where-Object { $_.Checked })
+    $checked = @()
+    foreach ($s in $script:Sections) { foreach ($r in $s.Rows) { if ($r.Check.Checked) { $checked += $r } } }
     if ($checked.Count -eq 0) {
-        [System.Windows.Forms.MessageBox]::Show("尚未勾選任何工具。", "維修工具箱", "OK", "Information") | Out-Null
+        [System.Windows.Forms.MessageBox]::Show("尚未勾選任何工具。", "起點維修工具箱", "OK", "Information") | Out-Null
         return
     }
     $btnInstall.Enabled = $false
@@ -445,9 +612,9 @@ $btnInstall.Add_Click({
     $okList = @()
     $failList = @()
     $idx = 0
-    foreach ($item in $checked) {
+    foreach ($r in $checked) {
         $idx++
-        $tool = $item.Tag
+        $tool = $r.Tool
         $lblStatus.Text = "進度 $idx / $($checked.Count)：$($tool.name)"
         Write-Log "===== ($idx/$($checked.Count)) 開始處理：$($tool.name) [$(Get-Prop $tool 'method')] ====="
         $result = $false
@@ -471,18 +638,18 @@ $btnInstall.Add_Click({
             $failList += $tool.name
             Write-Log "結果：失敗 — $($tool.name)" "ERROR"
         }
-        $item.Checked = $false
+        $r.Check.Checked = $false
     }
     $lblStatus.Text = "完成：成功 $($okList.Count)、失敗 $($failList.Count)"
     Write-Log "===== 彙總：成功 $($okList.Count) 項、失敗 $($failList.Count) 項 ====="
     $summary = "成功 $($okList.Count) 項、失敗 $($failList.Count) 項。"
     if ($failList.Count -gt 0) { $summary += "`r`n失敗項目：`r`n- " + ($failList -join "`r`n- ") }
     $summary += "`r`n`r`nLog 檔案：$($script:LogFile)"
-    [System.Windows.Forms.MessageBox]::Show($summary, "維修工具箱 — 執行結果", "OK", "Information") | Out-Null
+    [System.Windows.Forms.MessageBox]::Show($summary, "起點維修工具箱 — 執行結果", "OK", "Information") | Out-Null
     $btnInstall.Enabled = $true
     $btnAll.Enabled = $true
     $btnNone.Enabled = $true
 })
 
-Write-Log "維修工具箱啟動，共載入 $($Tools.Count) 項工具。Log：$($script:LogFile)"
+Write-Log "起點維修工具箱啟動，共載入 $($Tools.Count) 項工具。Log：$($script:LogFile)"
 [void]$form.ShowDialog()
